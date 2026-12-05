@@ -1,11 +1,11 @@
 {{ define "main" }}
 <header class="page-head">
-  <h1>{{ .Title }}</h1>
+  <h1>{{ if eq .Data.Singular "tag" }}{{ T "tagsArchive" }}{{ else }}{{ .Title }}{{ end }}</h1>
   <p class="page-desc">{{ T "tagsIntro" }}</p>
 </header>
-<div class="tag-cloud">
+<nav class="tag-cloud" aria-label="{{ T "tagFilter" }}">
   {{ range .Data.Terms.ByCount }}
   <a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}<span class="tag-count">{{ .Count }}</span></a>
   {{ end }}
-</div>
+</nav>
 {{ end }}

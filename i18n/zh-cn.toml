@@ -98,3 +98,10 @@ other = "切换到深色模式"
 # 文章页日期格式（Go 时间布局，由模板按语言取用）
 [dateFormatLong]
 other = "2006 年 01 月 02 日"
+
+# —— v0.2.0 新增 ——
+[relatedPosts]
+other = "相关阅读"
+
+[tagsArchive]
+other = "标签"

@@ -1,0 +1,39 @@
+{{- /*
+  RSS 2.0 覆写模板：
+  - 条目描述用纯文本（不泄漏整段 HTML），优先 front matter description，其次摘要截断
+  - 有 cover / images[0] 时输出 media:thumbnail（阅读器普遍支持）
+  - 频道地址与条目地址都走 baseURL，子路径部署不丢前缀
+*/}}
+{{- $ctx := . -}}
+{{- $pages := $ctx.Pages | default (slice) -}}
+{{- if $ctx.IsHome }}{{ $pages = site.RegularPages }}{{ end -}}
+{{- with (first 15 $pages) -}}
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>{{ site.Title }}</title>
+    <link>{{ site.Home.Permalink }}</link>
+    <description>{{ site.Params.description | default site.Title | plainify }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.LanguageCode | default site.Language.Lang }}</language>
+    <lastBuildDate>{{ now.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{ with $ctx.OutputFormats.Get "rss" }}<atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />{{ end }}
+    {{ range . }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ .Description | default (.Summary | plainify) | truncate 300 }}</description>
+      {{- $img := "" -}}
+      {{- with .Params.cover }}{{ $img = . }}{{ else }}{{ with .Params.images }}{{ $img = index . 0 }}{{ end }}{{ end -}}
+      {{- with $img }}
+      {{- $u := . -}}
+      {{ if not (hasPrefix . "http") }}{{ $u = . | strings.TrimPrefix "/" | absURL }}{{ end }}
+      <media:thumbnail url="{{ $u }}" />
+      {{- end }}
+    </item>
+    {{ end }}
+  </channel>
+</rss>
+{{ end }}

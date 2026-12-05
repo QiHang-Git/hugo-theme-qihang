@@ -2,6 +2,32 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。格式参考 Keep a Changelog。
 
+## [v0.2.0] - 2026-12-06
+
+内容呈现与工程质量补强。在不放开视觉配置、不引入新依赖的前提下，补齐封面、摘要、相关阅读与 RSS 体验；四组构建（中文 / 英文 / 子路径 / 分页）本地复测通过。
+
+### 新增
+
+- **文章封面图**：front matter `cover` 在文章页顶部渲染可选封面，同时仍作为本篇社交分享图；不写 `cover` 时版面与之前逐像素一致。
+- **列表摘要**：随笔列表、首页「最新随笔」、标签归档条目显示一行摘要，优先取 `description`，留空则截取正文纯文本并截断；无摘要时不占位。
+- **相关阅读**：文章底部按共享标签数聚合同栏目文章，最多 3 篇并排除自身；没有标签或没有同标签文章时不渲染该区块。
+- **RSS 覆写模板**：条目描述改为纯文本截断（不再把整段正文 HTML 泄漏进 feed）；有封面的文章输出 `media:thumbnail`；频道与条目地址走 baseURL，`atom:link` self 指向对应 feed（含栏目 feed）。
+- **示例文章 `demo-layout`**：演示封面、正文配图、表格、有序 / 无序列表、引用块与行内代码；配套新增 `static/images/cover-demo.svg`。
+- **archetype 字段引导**：`posts.md` 补 `description` / `cover` / `toc` 注释字段，`default.md` 补 `description`。
+
+### 变更
+
+- 标签归档页（taxonomy）的标签云由 `div` 改为 `nav` + `aria-label`，与标签 term 页语义一致；归档标题按语言显示「标签 / Tags」。
+- 社交图标中站内相对链接（含 `/index.xml`）不再新开窗口，只有 `http(s)` 外链挂 `target="_blank" rel="noopener"`。
+- 正文图片钩子：能解析到的页面包资源补 `width/height`，降低加载跳动（CLS）；static 资源与外链拿不到尺寸，不硬编码，比例交给 CSS。
+- CI 收紧为 `permissions: contents: read`；新增封面、摘要、相关阅读、标签语义、RSS 纯文本与缩略图、站内链接行为等断言，并补英文相关文案断言。
+- i18n 文案键 32 → 34（新增 `relatedPosts`、`tagsArchive`）。
+
+### 已知限制
+
+- 页面包之外的 static / 外链图片仍无宽高尺寸，长图加载时可能有轻微跳动。
+- 相关阅读只按标签重合度排序，未做系列文章聚合或自定义权重。
+
 ## [v0.1.1] - 2026-12-06
 
 一次「发布前审计」后的修补版本。六处会直接影响读者的问题已修复，并补上若干 SEO / 无障碍 / 内容渲染细节。全部改动均在实测（Hugo 0.140.2 + 移动视口 CDP 测量）下验证。

@@ -2,7 +2,20 @@
   文章内图片渲染钩子：
   - 默认懒加载，避免长文一次拉全部大图
   - 保留 title 与 alt；alt 缺失时退回标题文字（不伪造描述）
-  - 不使用 width/height 硬编码，避免裁剪比例异常，尺寸交给 CSS 约束
+  - 页面包（page bundle）内可解析到资源时补 width/height，降低加载跳动（CLS）；
+    static 资源与外链图片拿不到尺寸，不硬编码，比例交给 CSS 的 height: auto
 */}}
-<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText | default .Text }}"
-  {{- with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- $src := .Destination -}}
+{{- $w := "" -}}
+{{- $h := "" -}}
+{{- $res := .Page.Resources.GetMatch (strings.TrimPrefix "/" .Destination) -}}
+{{- if $res -}}
+  {{- $src = $res.RelPermalink -}}
+  {{- $w = $res.Width -}}
+  {{- $h = $res.Height -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText | default .Text }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- with $w }} width="{{ . }}"{{ end }}
+  {{- with $h }} height="{{ . }}"{{ end }}
+  loading="lazy" decoding="async">

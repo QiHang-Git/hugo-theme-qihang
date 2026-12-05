@@ -7,6 +7,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
@@ -43,6 +45,16 @@ jobs:
           grep -q 'Sitemap: https://example.com/sitemap.xml' public/robots.txt
           grep -q 'aria-pressed' public/index.html
           grep -Eq 'nav class="?tag-cloud' public/posts/index.html
+          # v0.2.0：封面、列表摘要、相关阅读、标签归档语义化
+          grep -q 'post-cover' public/posts/demo-layout/index.html
+          grep -q 'item-summary' public/posts/index.html
+          grep -q 'related' public/posts/hello-qihang/index.html
+          grep -Eq 'nav class="?tag-cloud' public/tags/index.html
+          # RSS 描述为纯文本，不泄漏整段 HTML；封面文章带缩略图
+          if grep -q '&lt;p&gt;' public/index.xml; then echo "RSS 描述仍含 HTML"; exit 1; fi
+          grep -q 'media:thumbnail' public/index.xml
+          # 站内 RSS 链接不在新窗口打开
+          if grep -Eq 'href=/index.xml[^>]*target=' public/index.html; then echo "RSS 链接不应新开窗口"; exit 1; fi
 
       - name: Build with sub-path baseURL (GitHub Pages project site)
         working-directory: exampleSite
@@ -76,6 +88,8 @@ jobs:
           if grep -q '年.*月.*日' /tmp/en/posts/hello-qihang/index.html; then
             echo "英文站日期仍是中文格式"; exit 1;
           fi
+          # v0.2.0：相关阅读英文文案
+          grep -q 'Related posts' /tmp/en/posts/hello-qihang/index.html
 
       # 分页页的标题与 canonical 必须指向当前页，否则第 2 页会被当成第 1 页的重复内容
       - name: Build with pagination (canonical check)

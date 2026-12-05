@@ -1,0 +1,27 @@
+{{- /*
+  相关阅读：按共享标签数排序，最多 3 篇，排除自身。
+  文章没有标签、或没有任何同标签文章时不渲染该区块。
+*/}}
+{{- $tags := .Params.tags -}}
+{{- if $tags -}}
+  {{- $scored := slice -}}
+  {{- range where site.RegularPages "Section" "posts" -}}
+    {{- $p := . -}}
+    {{- if ne $p.Permalink $.Permalink -}}
+      {{- $score := 0 -}}
+      {{- range $.Params.tags -}}{{- if in $p.Params.tags . -}}{{- $score = add $score 1 -}}{{- end -}}{{- end -}}
+      {{- if gt $score 0 -}}{{- $scored = $scored | append (dict "page" $p "score" $score) -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $related := first 3 (sort $scored "score" "desc") -}}
+  {{- with $related -}}
+  <nav class="related" aria-label="{{ T "relatedPosts" }}">
+    <h2 class="related-title">{{ T "relatedPosts" }}</h2>
+    <ul class="related-list">
+      {{- range . }}
+      <li><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- end -}}
+{{- end -}}

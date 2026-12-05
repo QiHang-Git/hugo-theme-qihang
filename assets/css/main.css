@@ -190,9 +190,12 @@ h1, h2, h3, h4 { line-height: 1.4; font-weight: 700; letter-spacing: .01em; }
   transition: background-color .15s ease;
 }
 .post-item:hover { background: var(--hover); }
+.item-body { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.item-top { display: flex; align-items: baseline; gap: 14px; }
 .post-item time { flex-shrink: 0; color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .post-item-title { color: var(--fg); font-size: 15.5px; }
 .post-item-title:hover { color: var(--accent-fg); text-decoration: none; }
+.item-summary { margin: 3px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
 .item-tags { display: inline-flex; gap: 6px; margin-left: auto; flex-shrink: 0; }
 
 /* ---------- 文章详情 ---------- */
@@ -201,6 +204,10 @@ h1, h2, h3, h4 { line-height: 1.4; font-weight: 700; letter-spacing: .01em; }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 13.5px; }
 .post-meta .dot { opacity: .5; }
 .post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+/* 可选封面图：只有 front matter 写了 cover 才渲染 */
+.post-cover { margin: 0 0 28px; }
+.post-cover img { width: 100%; border-radius: var(--radius); }
 
 .toc {
   margin: 0 0 28px; padding: 14px 20px;
@@ -295,6 +302,14 @@ h1, h2, h3, h4 { line-height: 1.4; font-weight: 700; letter-spacing: .01em; }
 .post-nav-link.next { text-align: right; }
 .nav-label { font-size: 12.5px; color: var(--muted); }
 .nav-title { font-size: 14.5px; color: var(--fg); font-weight: 600; }
+
+/* 相关阅读：同标签聚合，最多 3 篇 */
+.related { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+.related-title { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.related-list { list-style: none; margin: 0; padding: 0; }
+.related-list li { margin: 6px 0; }
+.related-list a { color: var(--fg); }
+.related-list a:hover { color: var(--accent-fg); text-decoration: none; }
 
 /* ---------- 卡片网格（书签 / 堆栈 / 首页精选共用） ---------- */
 .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }

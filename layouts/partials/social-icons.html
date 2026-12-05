@@ -26,7 +26,9 @@
   {{- $label := index $labels $name | default .name }}
   {{- /* 链接归一化：http / mailto / 锚点原样，站内路径（如 /index.xml）去前导斜杠后 relURL */}}
   {{- $u := .url }}
-  {{- if and (not (hasPrefix $u "http")) (not (hasPrefix $u "mailto:")) (not (hasPrefix $u "#")) }}{{ $u = $u | strings.TrimPrefix "/" | relURL }}{{ end }}
-  <a href="{{ $u }}" title="{{ $label }}" aria-label="{{ $label }}"{{ if not (hasPrefix $u "mailto:") }} target="_blank" rel="noopener"{{ end }}>{{ $svg | safeHTML }}</a>
+  {{- $external := hasPrefix $u "http" }}
+  {{- if and (not $external) (not (hasPrefix $u "mailto:")) (not (hasPrefix $u "#")) }}{{ $u = $u | strings.TrimPrefix "/" | relURL }}{{ end }}
+  {{- /* 只有外链才新开窗口；站内链接（含 RSS）留在当前标签页 */}}
+  <a href="{{ $u }}" title="{{ $label }}" aria-label="{{ $label }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ $svg | safeHTML }}</a>
   {{- end }}
 </div>

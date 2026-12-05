@@ -40,9 +40,15 @@
   </div>
   <ul class="post-list">
     {{ range . }}
+    {{ $sum := .Description | default (.Summary | plainify | truncate 120) }}
     <li class="post-item">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-      <a class="post-item-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <div class="item-body">
+        <div class="item-top">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <a class="post-item-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </div>
+        {{ with $sum }}<p class="item-summary">{{ . }}</p>{{ end }}
+      </div>
       {{ with .Params.tags }}
       <span class="item-tags">
         {{ range . }}{{ with site.GetPage (printf "/tags/%s" .) }}<a class="tag mini" href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}{{ end }}

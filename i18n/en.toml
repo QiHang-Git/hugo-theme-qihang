@@ -98,3 +98,10 @@ other = "Switch to dark mode"
 # Post date layout (Go time layout, picked by language in templates)
 [dateFormatLong]
 other = "Jan 2, 2006"
+
+# —— added in v0.2.0 ——
+[relatedPosts]
+other = "Related posts"
+
+[tagsArchive]
+other = "Tags"

@@ -174,10 +174,13 @@ toc: true
 | --- | --- | --- |
 | `title` / `date` | 标题、时间（列表归档与上下篇排序都靠它） | 必填 |
 | `draft` | `true` 时本地需 `--buildDrafts` 才可见，正式构建会跳过 | `false` |
-| `tags` | 数组，自动生成标签页与列表页筛选 | 无 |
-| `toc` | `false` 关闭文首目录 | 开启 |
-| `cover` | 本篇的社交分享图，覆盖 `params.ogImage` | 无 |
+| `tags` | 数组，生成标签页与筛选；**共享标签还会驱动文章底部的「相关阅读」** | 无 |
+| `description` | 一行摘要：列表页条目与 RSS 优先取它；留空则自动截取正文 | 无 |
+| `cover` | 文章页顶部封面图，同时作为本篇社交分享图，覆盖 `params.ogImage` | 无（不写则不渲染封面） |
 | `images` | 不写 `cover` 时的备选分享图（取第一个） | 无 |
+| `toc` | `false` 关闭文首目录 | 开启 |
+
+> 相关阅读：文章底部按共享标签数聚合，最多 3 篇并排除自身；没有标签或没有同标签文章时，该区块不出现。
 
 ### 正文里能用的三样东西
 
@@ -261,7 +264,7 @@ hasCJKLanguage = false   # 英文站务必关闭，否则按字计阅读时长�
 
 复制 `i18n/en.toml` 为 `i18n/ja.toml`，把右侧引号里的英文换成日文，然后把 `languageCode` 设成 `ja`。
 
-**不用改任何模板** —— 所有 UI 文案都走 `{{ T "key" }}`，模板里没有硬编码中文。想查全部 key，打开 `i18n/zh-cn.toml`（32 个）。
+**不用改任何模板** —— 所有 UI 文案都走 `{{ T "key" }}`，模板里没有硬编码中文。想查全部 key，打开 `i18n/zh-cn.toml`（34 个）。
 
 ---
 
@@ -362,7 +365,7 @@ Get-ChildItem -Recurse -Include *.toml,*.md,*.html | ForEach-Object {
 ```text
 hugo-theme-qihang/
 ├── theme.toml                 # 主题元信息（name / min_version / tags）
-├── i18n/                      # 界面文案 zh-cn.toml / en.toml（32 个 key，含日期格式）
+├── i18n/                      # 界面文案 zh-cn.toml / en.toml（34 个 key，含日期格式）
 ├── assets/css/main.css        # 全部样式：变量、深浅色、四栏目、短代码
 ├── layouts/                   # 模板（首页 / 404 / 四栏目 / partials / 短代码）
 ├── images/                    # README 预览图

@@ -16,6 +16,15 @@
     {{ end }}
   </header>
 
+  {{/* 可选封面：front matter 写 cover 才渲染；不写时版面与原来逐像素一致 */}}
+  {{ with .Params.cover }}
+  {{ $cover := . }}
+  {{ if not (hasPrefix . "http") }}{{ $cover = . | strings.TrimPrefix "/" | absURL }}{{ end }}
+  <figure class="post-cover">
+    <img src="{{ $cover }}" alt="{{ $.Title }}" loading="eager">
+  </figure>
+  {{ end }}
+
   {{/* 自动目录：正文含 h2/h3 且未设置 toc = false 时显示 */}}
   {{ if and (ne .Params.toc false) (findRE "<li" .TableOfContents 1) }}
   <details class="toc" open>
@@ -45,5 +54,7 @@
     {{ end }}
   </nav>
   {{ end }}
+
+  {{ partial "related.html" . }}
 </article>
 {{ end }}
