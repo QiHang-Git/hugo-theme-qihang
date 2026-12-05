@@ -55,6 +55,10 @@ jobs:
           grep -q 'media:thumbnail' public/index.xml
           # 站内 RSS 链接不在新窗口打开
           if grep -Eq 'href=/index.xml[^>]*target=' public/index.html; then echo "RSS 链接不应新开窗口"; exit 1; fi
+          # v0.2.1：文章作者元标签、面包屑结构化数据、封面 16:9 裁切
+          grep -q 'article:author' public/posts/demo-layout/index.html
+          grep -q 'BreadcrumbList' public/posts/demo-layout/index.html
+          grep -Eq 'aspect-ratio:16/9' public/css/*.css
 
       - name: Build with sub-path baseURL (GitHub Pages project site)
         working-directory: exampleSite

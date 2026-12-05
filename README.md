@@ -97,6 +97,7 @@ defaultContentLanguage = "zh-cn"   # 决定读取 i18n/zh-cn.toml 还是 i18n/en
   icp             = ""          # 备案号，留空不渲染
   showThemeCredit = true        # 页脚是否显示 Theme QiHang
   themeRepo       = "https://github.com/yourname/hugo-theme-qihang"  # 留空则署名变纯文本，不会产生死链
+  twitter         = "@yourname" # 可选：X/Twitter 账号，填了才输出 twitter:site 元标签
 ```
 
 **字号、版心（740px）、间距、圆角固化在 CSS 里，不提供配置项** —— 这是刻意的，改配置不该把排版改坏。真要改，去 `assets/css/main.css` 顶部的 `:root` 变量。
@@ -176,25 +177,25 @@ toc: true
 | `draft` | `true` 时本地需 `--buildDrafts` 才可见，正式构建会跳过 | `false` |
 | `tags` | 数组，生成标签页与筛选；**共享标签还会驱动文章底部的「相关阅读」** | 无 |
 | `description` | 一行摘要：列表页条目与 RSS 优先取它；留空则自动截取正文 | 无 |
-| `cover` | 文章页顶部封面图，同时作为本篇社交分享图，覆盖 `params.ogImage` | 无（不写则不渲染封面） |
+| `cover` | 文章页顶部封面图，同时作为本篇社交分享图，覆盖 `params.ogImage`；按 16:9 居中裁切，建议放横图 | 无（不写则不渲染封面） |
 | `images` | 不写 `cover` 时的备选分享图（取第一个） | 无 |
 | `toc` | `false` 关闭文首目录 | 开启 |
 
-> 相关阅读：文章底部按共享标签数聚合，最多 3 篇并排除自身；没有标签或没有同标签文章时，该区块不出现。
+> 相关阅读：文章底部按共享标签数聚合，标签数相同时较新的文章排前面，最多 3 篇并排除自身；没有标签或没有同标签文章时，该区块不出现。
 
 ### 正文里能用的三样东西
 
 **1. 代码块**（Hugo 内置 Chroma，配色随深浅色自动切换，右上角自动挂「复制」按钮）：
 
 ````markdown
-```typescript
+​```typescript
 const hello = "world";
 ```
 ````
 
 **2. 资源获取卡片**（网盘、官网、素材包都适合）：
 
-```markdown
+​```markdown
 {{< resource name="资源名称" desc="一句话说明" size="120MB" platform="网盘" url="https://..." >}}
 ```
 
@@ -377,6 +378,6 @@ hugo-theme-qihang/
 
 ## License
 
-[MIT](LICENSE) © QiHang Contributors。欢迎 Fork、二次开发与 PR；页脚署名不是义务，但留着会让作者很开心。
+[Apache-2.0](LICENSE) © 2026 QiHang Contributors。欢迎 Fork、二次开发与 PR；按协议要求保留版权与许可声明即可，页脚署名不是义务，但留着会让作者很开心。
 
 版本记录见 [CHANGELOG.md](CHANGELOG.md)。

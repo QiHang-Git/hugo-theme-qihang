@@ -13,7 +13,8 @@
       {{- if gt $score 0 -}}{{- $scored = $scored | append (dict "page" $p "score" $score) -}}{{- end -}}
     {{- end -}}
   {{- end -}}
-  {{- $related := first 3 (sort $scored "score" "desc") -}}
+  {{- /* 同标签数相同的时候，较新的文章排前面 */ -}}
+  {{- $related := first 3 (sort $scored (slice "score" "page.Date") (slice "desc" "desc")) -}}
   {{- with $related -}}
   <nav class="related" aria-label="{{ T "relatedPosts" }}">
     <h2 class="related-title">{{ T "relatedPosts" }}</h2>

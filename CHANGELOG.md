@@ -2,6 +2,22 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。格式参考 Keep a Changelog。
 
+## [v0.2.1] - 2026-12-06
+
+### 修复
+
+- **足迹页标题与内容被压成窄块居中**：`body` 为纵向 flex，`.container` 的左右 auto margin 在弹性容器里会让条目按内容宽度收缩；内容较窄的足迹页因此缩成 384px 居中，与其他栏目 700px 通栏不一致。`.container` 补 `width: 100%` 后正常拉伸，再由 `max-width: 740px` 封顶。
+
+### 优化
+
+- 文章封面按 **16:9 居中裁切**（`object-fit: cover`），竖图或超长图不再把页面撑得过长。
+- 相关阅读排序：共享标签数相同的时候，较新的文章优先。
+- SEO 补强：文章页输出 `article:author` 元标签；可选 `params.twitter` 输出 `twitter:site`；文章页补 **BreadcrumbList** 面包屑结构化数据（首页 → 随笔栏目 → 当前文章）。
+
+### 变更
+
+- 开源协议由 MIT 更换为 **Apache-2.0**（LICENSE 全文、`theme.toml` license 字段、README 许可段同步）。
+
 ## [v0.2.0] - 2026-12-06
 
 内容呈现与工程质量补强。在不放开视觉配置、不引入新依赖的前提下，补齐封面、摘要、相关阅读与 RSS 体验；四组构建（中文 / 英文 / 子路径 / 分页）本地复测通过。

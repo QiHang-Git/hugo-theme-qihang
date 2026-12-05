@@ -81,7 +81,9 @@ body {
   transition: background-color .25s ease, color .25s ease;
 }
 
-.container { max-width: 740px; margin: 0 auto; padding: 0 20px; }
+/* width: 100% 必须显式给出：body 是纵向 flex，.container 的左右 auto margin 在弹性容器里
+   会让条目按内容宽度收缩居中（足迹页内容窄，就被压成窄块居中）；通栏后再由 max-width 封顶 */
+.container { width: 100%; max-width: 740px; margin: 0 auto; padding: 0 20px; }
 
 main.container { flex: 1 0 auto; padding-top: 40px; padding-bottom: 64px; }
 
@@ -205,9 +207,9 @@ h1, h2, h3, h4 { line-height: 1.4; font-weight: 700; letter-spacing: .01em; }
 .post-meta .dot { opacity: .5; }
 .post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
-/* 可选封面图：只有 front matter 写了 cover 才渲染 */
+/* 可选封面图：只有 front matter 写了 cover 才渲染；16:9 裁切，避免竖图把页面撑得过长 */
 .post-cover { margin: 0 0 28px; }
-.post-cover img { width: 100%; border-radius: var(--radius); }
+.post-cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
 
 .toc {
   margin: 0 0 28px; padding: 14px 20px;

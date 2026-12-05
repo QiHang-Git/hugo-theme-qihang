@@ -70,6 +70,7 @@
 {{ if eq $ogType "article" -}}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
 <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
+<meta property="article:author" content="{{ site.Params.heroTitle | default site.Title }}">
 {{ range .Params.tags }}<meta property="article:tag" content="{{ . }}">
 {{ end }}
 {{- end }}
@@ -78,6 +79,7 @@
 <meta name="twitter:card" content="{{ if $img }}summary_large_image{{ else }}summary{{ end }}">
 <meta name="twitter:title" content="{{ $title }}">
 <meta name="twitter:description" content="{{ $desc }}">
+{{ with site.Params.twitter }}<meta name="twitter:site" content="{{ . }}">{{ end }}
 {{ with $imgURL }}<meta name="twitter:image" content="{{ . }}">
 {{ end }}
 
@@ -106,6 +108,21 @@
   "inLanguage" site.Language.Lang -}}
 {{- if $imgURL }}{{ $ld = merge $ld (dict "image" $imgURL) }}{{ end -}}
 <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}
+
+{{- /* 面包屑结构化数据：首页 → 随笔栏目 → 当前文章 */}}
+{{- if and .IsPage (eq .Section "posts") -}}
+{{- $postSection := site.GetPage "posts" -}}
+{{- $bc := dict
+  "@context" "https://schema.org"
+  "@type" "BreadcrumbList"
+  "itemListElement" (slice
+    (dict "@type" "ListItem" "position" 1 "name" site.Title "item" site.Home.Permalink)
+    (dict "@type" "ListItem" "position" 2 "name" $postSection.Title "item" $postSection.Permalink)
+    (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink)
+  )
+-}}
+<script type="application/ld+json">{{ $bc | jsonify | safeJS }}</script>
 {{- end }}
 
 {{- /* 唯一开放的视觉配置：主强调色 */}}
