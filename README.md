@@ -1,5 +1,9 @@
 # QiHang 起航 · 操作指南
 
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Hugo](https://img.shields.io/badge/Hugo-%E2%89%A50.140.2-orange.svg)](https://gohugo.io/installation/)
+[![Build](https://github.com/QiHang-Git/hugo-theme-qihang/actions/workflows/ci.yml/badge.svg)](https://github.com/QiHang-Git/hugo-theme-qihang/actions/workflows/ci.yml)
+
 > 一套极简主义中文 Hugo 独立主题：「有生活温度的创作者数字客厅」。
 > **随笔 · 足迹 · 书签 · 堆栈**，一个首页 + 四个栏目。纯原生 Hugo 模板 + 现代 CSS，零 npm、零 CDN、零第三方 SDK。
 
@@ -393,7 +397,8 @@ hugo-theme-qihang/
 ├── assets/css/main.css        # 全部样式：变量、深浅色、四栏目、短代码
 ├── layouts/                   # 模板（首页 / 404 / 四栏目 / partials / 短代码）
 ├── images/                    # README 预览图
-├── .github/workflows/ci.yml   # CI：三组构建 + 断言（不负责发布）
+├── .github/                   # CI 工作流 + Issue / PR 模板
+├── CONTRIBUTING.md            # 贡献指南
 └── exampleSite/               # 可直接运行的演示站
 ```
 
@@ -403,4 +408,4 @@ hugo-theme-qihang/
 
 [Apache-2.0](LICENSE) © 2026 QiHang Contributors。欢迎 Fork、二次开发与 PR；按协议要求保留版权与许可声明即可，页脚署名不是义务，但留着会让作者很开心。
 
-版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+贡献方式见 [CONTRIBUTING.md](CONTRIBUTING.md)；版本记录见 [CHANGELOG.md](CHANGELOG.md)。

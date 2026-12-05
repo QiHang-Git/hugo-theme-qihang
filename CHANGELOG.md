@@ -19,6 +19,7 @@
 - 开源协议由 MIT 更换为 **Apache-2.0**（LICENSE 全文、`theme.toml` license 字段、README 许可段同步）。
 - 仓库占位地址替换为官方 GitHub `QiHang-Git/hugo-theme-qihang`，README 补充 Gitee 镜像 `QiHang_Getee/hugo-theme-qihang`；示例社交账号统一为明显的演示句柄。
 - README 顶部补充极简 **English Quick Start**（克隆命令 + 关键配置项），完整手册仍为中文。
+- 开源协作配套：新增 [CONTRIBUTING.md](CONTRIBUTING.md)、缺陷 / 功能建议 Issue 模板、PR 模板，README 补协议 / Hugo 版本 / CI 徽章。
 
 ## [v0.2.0] - 2026-12-06
 
