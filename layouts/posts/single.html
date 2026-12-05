@@ -1,0 +1,49 @@
+{{ define "main" }}
+<article class="post-single">
+  <header class="post-head">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 01 月 02 日" }}</time>
+      <span class="dot">·</span>
+      <span>{{ printf (T "wordCountFmt") .WordCount }}</span>
+      <span class="dot">·</span>
+      <span>{{ printf (T "readingTimeFmt") .ReadingTime }}</span>
+    </div>
+    {{ with .Params.tags }}
+    <div class="post-tags">
+      {{ range . }}{{ with site.GetPage (printf "/tags/%s" .) }}<a class="tag" href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}{{ end }}
+    </div>
+    {{ end }}
+  </header>
+
+  {{/* 自动目录：正文含 h2/h3 且未设置 toc = false 时显示 */}}
+  {{ if and (ne .Params.toc false) (findRE "<li" .TableOfContents 1) }}
+  <details class="toc" open>
+    <summary>{{ T "toc" }}</summary>
+    {{ .TableOfContents }}
+  </details>
+  {{ end }}
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+
+  {{/* 上/下一篇导航（按发布时间：更早 / 较新） */}}
+  {{ if or .NextInSection .PrevInSection }}
+  <nav class="post-nav" aria-label="{{ T "postNav" }}">
+    {{ with .PrevInSection }}
+    <a class="post-nav-link" href="{{ .RelPermalink }}">
+      <span class="nav-label">{{ T "prevPost" }}</span>
+      <span class="nav-title">{{ .Title }}</span>
+    </a>
+    {{ end }}
+    {{ with .NextInSection }}
+    <a class="post-nav-link next" href="{{ .RelPermalink }}">
+      <span class="nav-label">{{ T "nextPost" }}</span>
+      <span class="nav-title">{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

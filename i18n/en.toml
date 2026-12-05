@@ -1,0 +1,86 @@
+# QiHang English UI strings
+# Usage: {{ T "key" }} in templates; printf (T "key") args for placeholders
+
+[siteNav]
+other = "Main navigation"
+
+[toggleTheme]
+other = "Toggle light / dark mode"
+
+[skipToContent]
+other = "Skip to content"
+
+[featured]
+other = "Featured"
+
+[allBookmarks]
+other = "All bookmarks"
+
+[latestPosts]
+other = "Latest posts"
+
+[viewAll]
+other = "View all"
+
+[tagFilter]
+other = "Filter by tag"
+
+[tagsIntro]
+other = "Browse all posts by tag."
+
+[termCount]
+other = "%d posts"
+
+[backToPosts]
+other = "Back to all posts"
+
+[toc]
+other = "Contents"
+
+[wordCountFmt]
+other = "%d words"
+
+[readingTimeFmt]
+other = "%d min read"
+
+[postNav]
+other = "Post navigation"
+
+[prevPost]
+other = "← Older post"
+
+[nextPost]
+other = "Newer post →"
+
+[pagination]
+other = "Pagination"
+
+[prevPage]
+other = "Previous"
+
+[nextPage]
+other = "Next"
+
+[pageOfFmt]
+other = "Page %d of %d"
+
+[getResource]
+other = "Get resource"
+
+[get]
+other = "Get"
+
+[copyCode]
+other = "Copy"
+
+[copied]
+other = "Copied"
+
+[notFoundTitle]
+other = "Page not found"
+
+[notFoundDesc]
+other = "There is nothing at this address. It may have been moved or deleted."
+
+[backHome]
+other = "Back to home"

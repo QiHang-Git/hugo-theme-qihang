@@ -1,0 +1,86 @@
+# QiHang 中文界面文案（简体中文）
+# 用法：模板中 {{ T "key" }}；带占位符的用 printf (T "key") 参数
+
+[siteNav]
+other = "主导航"
+
+[toggleTheme]
+other = "切换浅色 / 深色模式"
+
+[skipToContent]
+other = "跳转到正文"
+
+[featured]
+other = "私藏精选"
+
+[allBookmarks]
+other = "全部书签"
+
+[latestPosts]
+other = "最新随笔"
+
+[viewAll]
+other = "查看全部"
+
+[tagFilter]
+other = "标签筛选"
+
+[tagsIntro]
+other = "按标签浏览全部随笔。"
+
+[termCount]
+other = "共 %d 篇随笔"
+
+[backToPosts]
+other = "返回全部随笔"
+
+[toc]
+other = "目录"
+
+[wordCountFmt]
+other = "约 %d 字"
+
+[readingTimeFmt]
+other = "%d 分钟读完"
+
+[postNav]
+other = "文章导航"
+
+[prevPost]
+other = "← 更早一篇"
+
+[nextPost]
+other = "较新一篇 →"
+
+[pagination]
+other = "分页导航"
+
+[prevPage]
+other = "上一页"
+
+[nextPage]
+other = "下一页"
+
+[pageOfFmt]
+other = "第 %d / %d 页"
+
+[getResource]
+other = "获取资源"
+
+[get]
+other = "获取"
+
+[copyCode]
+other = "复制"
+
+[copied]
+other = "已复制"
+
+[notFoundTitle]
+other = "页面未找到"
+
+[notFoundDesc]
+other = "这个地址没有对应的内容，可能已被移动或删除。"
+
+[backHome]
+other = "返回首页"

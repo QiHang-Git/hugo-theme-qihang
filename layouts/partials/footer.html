@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <span>{{ site.Params.copyright | default (printf "© %d %s" now.Year (site.Params.heroTitle | default site.Title)) }}</span>
+      {{ with site.Params.icp }}
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{ . }}</a>
+      {{ end }}
+    </div>
+    {{ if ne site.Params.showThemeCredit false }}
+    <div class="footer-right">
+      {{/* 主题署名：配置了 params.themeRepo 才渲染成链接，否则纯文本，避免指向无效地址 */}}
+      {{ with site.Params.themeRepo }}
+      Theme <a href="{{ . }}" target="_blank" rel="noopener" aria-label="QiHang theme on GitHub">QiHang</a>
+      {{ else }}
+      Theme <span>QiHang</span>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</footer>
+<div id="qihang-labels" hidden
+     data-copy="{{ T "copyCode" }}"
+     data-copied="{{ T "copied" }}"></div>
+<script>
+  /* 代码块一键复制：纯原生 JS，无代码块时自动跳过 */
+  (function () {
+    var labels = document.getElementById('qihang-labels');
+    if (!labels) return;
+    var tCopy = labels.dataset.copy, tDone = labels.dataset.copied;
+    document.querySelectorAll('.post-content .highlight, .post-content > pre').forEach(function (box) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = tCopy;
+      btn.addEventListener('click', function () {
+        var code = box.querySelector('code') || box.querySelector('pre') || box;
+        navigator.clipboard.writeText(code.innerText).then(function () {
+          btn.textContent = tDone; btn.classList.add('is-done');
+          setTimeout(function () { btn.textContent = tCopy; btn.classList.remove('is-done'); }, 1600);
+        });
+      });
+      box.appendChild(btn);
+    });
+  })();
+</script>

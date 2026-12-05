@@ -1,0 +1,11 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  <p class="page-desc">{{ T "tagsIntro" }}</p>
+</header>
+<div class="tag-cloud">
+  {{ range .Data.Terms.ByCount }}
+  <a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}<span class="tag-count">{{ .Count }}</span></a>
+  {{ end }}
+</div>
+{{ end }}

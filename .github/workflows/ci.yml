@@ -1,0 +1,69 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Hugo (Extended)
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.140.2"
+          extended: true
+
+      # --themesDir ../.. 依赖「仓库目录名 == 主题名（hugo-theme-qihang）」
+      - name: Build exampleSite (default: zh-cn)
+        working-directory: exampleSite
+        run: hugo --gc --minify --themesDir ../..
+
+      - name: Assert build outputs
+        working-directory: exampleSite
+        run: |
+          set -e
+          test -f public/404.html
+          test -f public/robots.txt
+          test -f public/sitemap.xml
+          test -f public/index.xml
+          test -f public/favicon.svg
+          test -f public/images/og-default.png
+          grep -Eq 'class="?skip-link' public/index.html
+          grep -Eq 'rel="?icon' public/index.html
+          grep -q 'og:image' public/index.html
+          grep -q 'ld+json' public/index.html
+          grep -q 'WebSite' public/index.html
+          grep -Eq 'class="?archive-year' public/posts/index.html
+          grep -q 'qihang-labels' public/posts/hello-qihang/index.html
+          grep -q 'data-copy=' public/posts/hello-qihang/index.html
+
+      - name: Build with sub-path baseURL (GitHub Pages project site)
+        working-directory: exampleSite
+        run: |
+          set -e
+          hugo --quiet --themesDir ../.. \
+            --baseURL "https://example.org/demo/" --destination /tmp/sub
+          # 站内资源与导航都必须带 /demo/ 前缀，且不能出现重复前缀
+          grep -q 'href="/demo/css/' /tmp/sub/index.html
+          grep -q 'href="/demo/favicon.svg"' /tmp/sub/index.html
+          grep -q 'content="https://example.org/demo/images/og-default.png"' /tmp/sub/index.html
+          grep -q 'href="/demo/posts/"' /tmp/sub/index.html
+          if grep -q '/demo/demo/' /tmp/sub/index.html; then
+            echo "检测到重复的 baseURL 前缀"; exit 1;
+          fi
+
+      - name: Build with English UI (i18n check)
+        working-directory: exampleSite
+        run: |
+          set -e
+          printf 'languageCode = "en"\ndefaultContentLanguage = "en"\nhasCJKLanguage = false\n' > /tmp/en.toml
+          hugo --quiet --themesDir ../.. --config "hugo.toml,/tmp/en.toml" --destination /tmp/en
+          grep -q 'aria-label="Main navigation"' /tmp/en/index.html
+          grep -q 'Latest posts' /tmp/en/index.html
+          grep -q 'data-copy="Copy"' /tmp/en/posts/hello-qihang/index.html
+          # hello-qihang 是较早一篇（只有「更新一篇」），weekend-trip 是较新一篇（只有「更早一篇」）
+          grep -q 'Newer post' /tmp/en/posts/hello-qihang/index.html
+          grep -q 'Older post' /tmp/en/posts/weekend-trip/index.html

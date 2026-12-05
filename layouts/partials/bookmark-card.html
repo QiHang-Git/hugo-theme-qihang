@@ -1,0 +1,9 @@
+{{/* 书签卡片：接收单条书签数据（dict），首页精选与书签栏目共用 */}}
+<a class="card bookmark-card" href="{{ .url }}" target="_blank" rel="noopener">
+  <div class="card-top">
+    <span class="card-name">{{ .name }}</span>
+    <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+  </div>
+  {{ with .desc }}<p class="card-desc">{{ . }}</p>{{ end }}
+  {{ with .tag }}<span class="badge">{{ . }}</span>{{ end }}
+</a>

@@ -1,0 +1,42 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+  {{ .Content }}
+</header>
+
+{{/* 按年份分组的纵向时间轴，数据来自 data/footprints.yaml（新年份在上） */}}
+{{ $items := site.Data.footprints | default (slice) }}
+{{ $years := slice }}
+{{ range $items }}{{ $years = $years | append .year }}{{ end }}
+{{ range collections.Reverse (sort (uniq $years)) }}
+{{ $year := . }}
+<section class="timeline-year">
+  <h2 class="year-title">{{ $year }}</h2>
+  <ol class="timeline">
+    {{ range sort (where $items "year" $year) "date" "desc" }}
+    <li class="timeline-item">
+      <span class="timeline-dot" aria-hidden="true"></span>
+      <div class="timeline-body">
+        <div class="timeline-meta">
+          <time>{{ .date }}</time>
+          {{ with .place }}<span class="badge place">{{ . }}</span>{{ end }}
+        </div>
+        <h3 class="timeline-title">
+          {{ $title := .title }}
+          {{ with .link }}
+            {{/* link 可以是站内文章（/posts/xxx/）或外链；站内路径需 relURL 才能带上子路径 */}}
+            {{ $u := . }}
+            {{ $external := hasPrefix $u "http" }}
+            {{ if not $external }}{{ $u = $u | strings.TrimPrefix "/" | relURL }}{{ end }}
+            <a href="{{ $u }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ $title }}</a>
+          {{ else }}{{ $title }}{{ end }}
+        </h3>
+        {{ with .note }}<p class="timeline-note">{{ . }}</p>{{ end }}
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+</section>
+{{ end }}
+{{ end }}

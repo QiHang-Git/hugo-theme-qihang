@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode | default "zh-cn" }}" data-theme="{{ site.Params.defaultTheme | default "auto" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">{{ T "skipToContent" }}</a>
+  {{ partial "header.html" . }}
+  <main id="main-content" class="container" tabindex="-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ partial "extend_footer.html" . }}
+  <script>
+    /* 浅色 / 深色切换；未手动切换过时自动跟随系统 */
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      function apply(mode) {
+        var dark = mode === 'dark' || (mode === 'auto' && mq.matches);
+        root.dataset.theme = dark ? 'dark' : 'light';
+        root.dataset.themeMode = mode;
+      }
+      mq.addEventListener('change', function () {
+        if ((localStorage.getItem('qihang-theme') || 'auto') === 'auto') apply('auto');
+      });
+      if (btn) btn.addEventListener('click', function () {
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('qihang-theme', next);
+        apply(next);
+      });
+    })();
+  </script>
+</body>
+</html>

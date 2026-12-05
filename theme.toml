@@ -1,0 +1,12 @@
+name = "QiHang"
+license = "MIT"
+licenselink = "https://github.com/yourname/hugo-theme-qihang/blob/main/LICENSE"
+description = "极简主义中文独立博客主题：有生活温度的创作者数字客厅。内置随笔、足迹、书签、堆栈四大栏目与资源下载卡片短代码，支持中英双语界面、分页、代码复制与社交分享元信息，纯原生 Hugo 模板 + 现代 CSS，零外部依赖。"
+homepage = "https://github.com/yourname/hugo-theme-qihang"
+tags = ["blog", "minimal", "personal", "chinese", "i18n", "dark mode", "responsive", "timeline", "seo"]
+features = ["posts", "footprints", "bookmarks", "stack", "resource shortcode", "i18n zh/en", "pagination", "dark mode", "toc", "copy code", "open graph", "json-ld", "zero dependency"]
+min_version = "0.140.2"
+
+[author]
+  name = "QiHang"
+  homepage = "https://github.com/yourname"

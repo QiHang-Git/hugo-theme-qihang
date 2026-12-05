@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <nav class="site-nav" aria-label="{{ T "siteNav" }}">
+      {{ $page := . }}
+      {{ range site.Menus.main }}
+        {{ $active := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) (and (ne $page.Section "") (eq (printf "/%s/" $page.Section) .URL)) }}
+        {{/* 菜单 URL 由 Hugo 解析，已包含 baseURL 的子路径，直接 relURL 即可（再加前缀会重复） */}}
+        <a class="nav-link{{ if $active }} active{{ end }}" href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="{{ T "toggleTheme" }}" title="{{ T "toggleTheme" }}">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>

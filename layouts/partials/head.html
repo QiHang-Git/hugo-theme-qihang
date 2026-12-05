@@ -1,0 +1,107 @@
+{{- /* head 局部模板：SEO / 社交分享 / favicon / 主题初始化 */ -}}
+{{- $title := cond .IsHome site.Title .Title -}}
+{{- $desc := site.Params.description | default site.Title -}}
+{{- with .Description }}{{ $desc = . }}{{ end -}}
+{{- if and .IsPage (not .Description) }}{{ $desc = .Summary | plainify | truncate 160 }}{{ end -}}
+
+{{- /* 分享图优先级：文章 cover → front matter images[0] → hugo.toml 的 params.ogImage */ -}}
+{{- $img := "" -}}
+{{- with .Params.cover }}{{ $img = . }}{{ else }}{{ with .Params.images }}{{ $img = index . 0 }}{{ end }}{{ end -}}
+{{- if not $img }}{{ with site.Params.ogImage }}{{ $img = . }}{{ end }}{{ end -}}
+
+{{- $ogType := "website" -}}
+{{- if and .IsPage (eq .Section "posts") }}{{ $ogType = "article" }}{{ end -}}
+
+{{- /* 分享图统一转成含 baseURL 子路径的绝对地址（relURL/absURL 遇前导斜杠会丢掉子路径） */ -}}
+{{- $imgURL := "" -}}
+{{- with $img -}}
+  {{- if hasPrefix . "http" }}{{ $imgURL = . }}{{ else }}{{ $imgURL = . | strings.TrimPrefix "/" | absURL }}{{ end -}}
+{{- end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.heroTitle | default site.Title }}">
+<meta name="theme-color" content="{{ site.Params.accentColor | default "#0066cc" }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
+{{ end }}
+
+{{- /* Favicon：按扩展名推断 MIME，支持 svg / ico / png；站内路径同样需要补 baseURL 子路径 */ -}}
+{{- $favicon := site.Params.favicon | default "/favicon.svg" -}}
+{{- $faviconType := "image/svg+xml" -}}
+{{- if strings.HasSuffix $favicon ".ico" }}{{ $faviconType = "image/x-icon" }}{{ else if strings.HasSuffix $favicon ".png" }}{{ $faviconType = "image/png" }}{{ end }}
+{{- if hasPrefix $favicon "http" }}
+<link rel="icon" type="{{ $faviconType }}" href="{{ $favicon }}">
+{{- else }}
+{{- $faviconURL := $favicon | strings.TrimPrefix "/" | relURL }}
+<link rel="icon" type="{{ $faviconType }}" href="{{ $faviconURL }}">
+{{- end }}
+
+{{- /* Open Graph */}}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ $ogType }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ site.Language.Lang }}">
+{{ with $imgURL }}<meta property="og:image" content="{{ . }}">
+{{ end }}
+{{ if eq $ogType "article" -}}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
+{{ range .Params.tags }}<meta property="article:tag" content="{{ . }}">
+{{ end }}
+{{- end }}
+
+{{- /* Twitter Card */}}
+<meta name="twitter:card" content="{{ if $img }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{ with $imgURL }}<meta name="twitter:image" content="{{ . }}">
+{{ end }}
+
+{{- /* 结构化数据：首页 WebSite / 文章页 BlogPosting */}}
+{{ if .IsHome -}}
+{{- $ld := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" site.Title
+  "url" site.Home.Permalink
+  "description" $desc
+  "inLanguage" site.Language.Lang -}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- else if and .IsPage (eq .Section "posts") -}}
+{{- $author := dict "@type" "Person" "name" (site.Params.heroTitle | default site.Title) -}}
+{{- $ld := dict
+  "@context" "https://schema.org"
+  "@type" "BlogPosting"
+  "headline" .Title
+  "description" $desc
+  "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
+  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
+  "url" .Permalink
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+  "author" $author
+  "inLanguage" site.Language.Lang -}}
+{{- if $imgURL }}{{ $ld = merge $ld (dict "image" $imgURL) }}{{ end -}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}
+
+{{- /* 唯一开放的视觉配置：主强调色 */}}
+<style>:root { --accent: {{ site.Params.accentColor | default "#0066cc" }}; }</style>
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+<script>
+  /* 主题初始化：首帧渲染前确定浅色/深色，避免闪白 */
+  (function () {
+    var root = document.documentElement;
+    var mode = localStorage.getItem('qihang-theme') || root.dataset.theme || 'auto';
+    var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    root.dataset.themeMode = mode;
+  })();
+</script>
+{{ partial "extend_head.html" . }}

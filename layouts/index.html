@@ -1,0 +1,56 @@
+{{ define "main" }}
+{{/* ── 个人名片区 ── */}}
+<section class="hero">
+  {{ with site.Params.avatar }}
+  {{/* 头像：外链原样使用，站内路径去掉前导斜杠后再 relURL，才能带上 baseURL 的子路径 */}}
+  {{ $src := . }}
+  {{ if not (hasPrefix . "http") }}{{ $src = . | strings.TrimPrefix "/" | relURL }}{{ end }}
+  <img class="hero-avatar" src="{{ $src }}" alt="{{ site.Params.heroTitle | default site.Title }}" width="96" height="96" loading="eager">
+  {{ end }}
+  <h1 class="hero-title">{{ site.Params.heroTitle | default site.Title }}</h1>
+  {{ with site.Params.heroSubtitle }}<p class="hero-subtitle">{{ . }}</p>{{ end }}
+  {{ with site.Params.social }}{{ partial "social-icons.html" . }}{{ end }}
+</section>
+
+{{/* ── 私藏精选直达区：读取 bookmarks.yaml 中 featured: true 的条目 ── */}}
+{{ $featured := where (site.Data.bookmarks | default (slice)) "featured" true }}
+{{ with $featured }}
+<section class="home-section">
+  <div class="section-head">
+    <h2>{{ T "featured" }}</h2>
+    <a class="more-link" href="{{ "bookmarks/" | relURL }}">{{ T "allBookmarks" }}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <div class="card-grid">
+    {{ range $featured }}{{ partial "bookmark-card.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{/* ── 最新随笔预览：最近 5 篇 ── */}}
+{{ $posts := first 5 (where site.RegularPages "Section" "posts") }}
+{{ with $posts }}
+<section class="home-section">
+  <div class="section-head">
+    <h2>{{ T "latestPosts" }}</h2>
+    <a class="more-link" href="{{ "posts/" | relURL }}">{{ T "viewAll" }}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <ul class="post-list">
+    {{ range . }}
+    <li class="post-item">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <a class="post-item-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ with .Params.tags }}
+      <span class="item-tags">
+        {{ range . }}{{ with site.GetPage (printf "/tags/%s" .) }}<a class="tag mini" href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}{{ end }}
+      </span>
+      {{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}

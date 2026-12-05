@@ -1,0 +1,42 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+  {{ .Content }}
+</header>
+
+{{/* 按 category 分组展示正在使用的好物，数据来自 data/stack.yaml；分类顺序跟随 YAML 中的出现顺序 */}}
+{{ $items := site.Data.stack | default (slice) }}
+{{ $cats := slice }}
+{{ range $items }}{{ $cats = $cats | append .category }}{{ end }}
+{{ range uniq $cats }}
+{{ $cat := . }}
+<section class="stack-group">
+  <h2 class="group-title">{{ $cat }}</h2>
+  <div class="card-grid">
+    {{ range where $items "category" $cat }}
+    <div class="card stack-card">
+      <div class="card-top">
+        {{ if .url }}
+        <a class="card-name link" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}
+          <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        {{ else }}
+        <span class="card-name">{{ .name }}</span>
+        {{ end }}
+      </div>
+      {{ with .desc }}<p class="card-desc">{{ . }}</p>{{ end }}
+      {{ with .download_url }}
+      <div class="card-actions">
+        <a class="btn-download" href="{{ . }}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M4 19.5h16"/></svg>
+          {{ T "getResource" }}
+        </a>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}

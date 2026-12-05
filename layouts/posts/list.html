@@ -1,0 +1,38 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+  {{ .Content }}
+</header>
+
+{{/* 标签筛选：点击标签进入对应标签归档页 */}}
+{{ with site.Taxonomies.tags }}
+<div class="tag-cloud" aria-label="{{ T "tagFilter" }}">
+  {{ range .ByCount }}
+  <a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}<span class="tag-count">{{ .Count }}</span></a>
+  {{ end }}
+</div>
+{{ end }}
+
+{{/* 分页 + 按年份分组归档：分组作用于当前分页结果，年份标题得以保留 */}}
+{{ $paginator := .Paginate .Pages }}
+{{ range $paginator.Pages.GroupByDate "2006" }}
+<section class="archive-year">
+  <h2 class="year-title">{{ .Key }}</h2>
+  <ul class="post-list">
+    {{ range .Pages }}
+    <li class="post-item">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+      <a class="post-item-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ with .Params.tags }}
+      <span class="item-tags">
+        {{ range . }}{{ with site.GetPage (printf "/tags/%s" .) }}<a class="tag mini" href="{{ .RelPermalink }}">#{{ .Title }}</a>{{ end }}{{ end }}
+      </span>
+      {{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ partial "pagination.html" . }}
+{{ end }}

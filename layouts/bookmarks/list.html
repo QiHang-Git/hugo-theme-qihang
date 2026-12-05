@@ -1,0 +1,21 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+  {{ .Content }}
+</header>
+
+{{/* 按 category 分组的卡片网格，数据来自 data/bookmarks.yaml；分类顺序跟随 YAML 中的出现顺序 */}}
+{{ $items := site.Data.bookmarks | default (slice) }}
+{{ $cats := slice }}
+{{ range $items }}{{ $cats = $cats | append .category }}{{ end }}
+{{ range uniq $cats }}
+{{ $cat := . }}
+<section class="bookmark-group">
+  <h2 class="group-title">{{ $cat }}</h2>
+  <div class="card-grid">
+    {{ range where $items "category" $cat }}{{ partial "bookmark-card.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}

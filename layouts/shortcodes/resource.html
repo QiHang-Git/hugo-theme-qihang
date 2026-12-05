@@ -1,0 +1,31 @@
+{{/*
+  资源获取卡片短代码
+  用法：{{< resource name="资源名称" desc="一句话说明" size="120MB" platform="网盘/官网" url="https://..." >}}
+  除 name 外均可选；url 留空时只展示信息不渲染按钮。
+*/}}
+{{- $name := .Get "name" | default "未命名资源" -}}
+{{- $desc := .Get "desc" -}}
+{{- $size := .Get "size" -}}
+{{- $platform := .Get "platform" -}}
+{{- $url := .Get "url" -}}
+<div class="resource-card">
+  <div class="resource-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 20.6 7.2v9.6L12 21.3 3.4 16.8V7.2z"/><path d="M3.4 7.2 12 11.7 20.6 7.2M12 11.7v9.6"/></svg>
+  </div>
+  <div class="resource-info">
+    <div class="resource-name">{{ $name }}</div>
+    {{ with $desc }}<p class="resource-desc">{{ . }}</p>{{ end }}
+    {{ if or $platform $size }}
+    <div class="resource-meta">
+      {{ with $platform }}<span class="badge">{{ . }}</span>{{ end }}
+      {{ with $size }}<span class="resource-size">{{ . }}</span>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+  {{ with $url }}
+  <a class="btn-download" href="{{ . }}" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M4 19.5h16"/></svg>
+    {{ T "get" }}
+  </a>
+  {{ end }}
+</div>

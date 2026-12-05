@@ -1,0 +1,103 @@
+# ============================================================
+#  QiHang 主题演示站配置
+#  运行方式：进入本目录后执行  hugo server --themesDir ../..
+#  无需 npm、无需任何第三方插件，开箱即用。
+# ============================================================
+
+# ---------- 站点基础 ----------
+baseURL = "https://example.com/"          # 部署时改成你的域名（GitHub Pages 示例：https://用户名.github.io/）
+title = "QiHang 示例站"                        # 站点名称：显示在浏览器标题与左上角导航
+languageCode = "zh-cn"                    # 页面语言（<html lang>）。切换到英文：同时把 defaultContentLanguage 改成 "en"
+defaultContentLanguage = "zh-cn"          # 界面文案语言（决定读取 i18n/zh-cn.toml 还是 i18n/en.toml）
+hasCJKLanguage = true                     # 中文优化：正确统计字数与预计阅读时长；纯英文站可设为 false
+theme = "hugo-theme-qihang"               # 主题目录名（配合 --themesDir ../.. 使用）
+enableEmoji = true
+enableRobotsTXT = true                    # 生成 robots.txt（默认允许全站抓取）
+
+# ---------- 分页 ----------
+# 随笔列表每页文章数；按年份分组的归档视觉保留，跨页自动衔接
+[pagination]
+  pagerSize = 20
+
+# ---------- 顶部导航（固定四大栏目，可按需增删） ----------
+[[menus.main]]
+  name = "随笔"
+  url = "/posts/"
+  weight = 1
+[[menus.main]]
+  name = "足迹"
+  url = "/footprints/"
+  weight = 2
+[[menus.main]]
+  name = "书签"
+  url = "/bookmarks/"
+  weight = 3
+[[menus.main]]
+  name = "堆栈"
+  url = "/stack/"
+  weight = 4
+
+# ---------- 分类法：随笔的 tags 标签筛选依赖此项 ----------
+[taxonomies]
+  tag = "tags"
+
+# ---------- 主题参数（所有个性化信息都收敛在这里） ----------
+[params]
+  # —— 身份信息 ——
+  avatar = "/images/avatar.svg"           # 头像：放在 exampleSite/static/ 下，也可用外链图片
+  heroTitle = "Your Name"                     # 首页名片区的站长名字（留空则回退为 title）
+  heroSubtitle = "一句话介绍你自己：职业、兴趣，或你正在做的事。"  # 一句话简介
+  description = "QiHang 主题演示站：随笔、足迹、书签与堆栈。"   # SEO 描述（同时用于 og:description）
+
+  # —— 分享与图标 ——
+  favicon = "/favicon.svg"                # 站点图标，支持 svg / ico / png；文件放 static/ 下
+  ogImage = "/images/og-default.png"      # 默认社交分享图（建议 1200×630）；文章可用 cover 字段单独覆盖
+
+  # —— 视觉微调（仅开放这两项，其余样式已在主题 CSS 中固化为最佳阅读比例） ——
+  accentColor = "#0066cc"                 # 主强调色：链接、按钮、时间轴节点等
+  defaultTheme = "auto"                   # 默认主题：auto 跟随系统 / light 浅色 / dark 深色（访客可手动切换）
+
+  # —— 页脚 ——
+  copyright = ""  # 自定义版权信息（留空则自动生成 © 年份 名字）
+  icp = ""                                # ICP 备案号，如 "皖ICP备XXXXXXXX号"；留空则不渲染
+  showThemeCredit = true                  # 页脚 "Theme QiHang" 署名开关，默认 true
+  themeRepo = "https://github.com/yourname/hugo-theme-qihang"  # 页脚署名指向的仓库地址；留空则只显示纯文本 "Theme QiHang"
+
+  # —— 社交媒体矩阵（name 为平台标识，url 为链接；可自由增删排序） ——
+  # 内置图标：github / x / twitter / bilibili / xiaohongshu / jike / youtube / rss / email
+  # 其他平台名称会自动回退为通用链接图标
+  [[params.social]]
+    name = "github"
+    url = "https://github.com/yourname"
+  [[params.social]]
+    name = "x"
+    url = "https://x.com/yourname"
+  [[params.social]]
+    name = "bilibili"
+    url = "https://space.bilibili.com/000000"
+  [[params.social]]
+    name = "xiaohongshu"
+    url = "https://www.xiaohongshu.com/user/profile/yourid"
+  [[params.social]]
+    name = "jike"
+    url = "https://web.okjike.com/u/yourid"
+  [[params.social]]
+    name = "youtube"
+    url = "https://www.youtube.com/@yourname"
+  [[params.social]]
+    name = "email"
+    url = "mailto:hi@example.com"
+  [[params.social]]
+    name = "rss"
+    url = "/index.xml"
+
+# ---------- 渲染相关（建议保持默认，代码高亮与目录依赖此配置） ----------
+[markup]
+  [markup.highlight]
+    noClasses = false                     # class 模式：代码配色随浅色/深色主题自动切换
+    lineNos = false
+  [markup.tableOfContents]
+    startLevel = 2                        # 目录收录 h2 ~ h3
+    endLevel = 3
+  [markup.goldmark.renderer]
+    unsafe = false

@@ -1,0 +1,57 @@
+# ============================================================
+#  ⚠️ 以下为演示数据，发布前请替换成你自己真正收藏的站点。
+#  书签数据 → /bookmarks/ 分类卡片网格
+#  字段说明：
+#    category : 分类名（用于分组展示）
+#    name     : 网站 / 资源名称
+#    desc     : 一句话推荐语
+#    url      : 链接地址
+#    tag      : 角标类型，如 "网站" / "资源合集" / "开源"（可选）
+#    featured : true 时同步推荐到首页「私藏精选」区（可选，默认 false）
+# ============================================================
+#  ⚠️ 以下为演示数据，发布前请替换成你自己真正收藏的站点。
+
+- category: "开发宝藏"
+  name: "Hugo 官方文档"
+  desc: "静态博客的一切答案都在这里，查模板语法的第一站。"
+  url: "https://gohugo.io/documentation/"
+  tag: "网站"
+  featured: true
+
+- category: "开发宝藏"
+  name: "MDN Web 文档"
+  desc: "前端与 Web API 的第一手文档，查语法比搜博客快。"
+  url: "https://developer.mozilla.org/zh-CN/"
+  tag: "网站"
+
+- category: "开发宝藏"
+  name: "Unsplash 免费图库"
+  desc: "写文章配图找不到图时，来这里翻十分钟。"
+  url: "https://unsplash.com/"
+  tag: "资源合集"
+  featured: true
+
+- category: "设计灵感"
+  name: "Mobbin"
+  desc: "真实产品的 UI 截图博物馆，做交互设计前来这里洗眼睛。"
+  url: "https://mobbin.com/"
+  tag: "网站"
+
+- category: "设计灵感"
+  name: "Coolors 配色生成器"
+  desc: "按空格键就能滚出一套和谐配色，治愈选择困难。"
+  url: "https://coolors.co/"
+  tag: "网站"
+
+- category: "资源合集"
+  name: "示例资源合集"
+  desc: "演示条目：把 url 换成你的网盘或资源页，desc 写一句推荐语。"
+  url: "https://example.com/demo-pack"
+  tag: "资源合集"
+  featured: true
+
+- category: "资源合集"
+  name: "chinese-independent-blogs"
+  desc: "中文独立博客列表，发现更多有温度的个人站点。"
+  url: "https://github.com/timqian/chinese-independent-blogs"
+  tag: "开源"

@@ -1,0 +1,61 @@
+# ============================================================
+#  ⚠️ 以下为演示数据，发布前请替换成你自己真实在用的东西。
+#  堆栈数据 → /stack/ 分类好物清单
+#  字段说明：
+#    category     : 分类名，如 "日常软件" / "开发工具" / "硬件装备"
+#    name         : 好物名称
+#    desc         : 一句话使用心得
+#    url          : 官网链接（可选，填写后名称可点击）
+#    download_url : 资源 / 安装包获取地址（可选，填写后卡片右下角
+#                   会额外渲染一个「获取资源」按钮）
+# ============================================================
+#  ⚠️ 以下为演示数据，发布前请替换成你自己真实在用的东西。
+
+- category: "日常软件"
+  name: "Obsidian"
+  desc: "本地优先的双链笔记，写稿、攒灵感、理清思路都在里面。"
+  url: "https://obsidian.md/"
+  download_url: "https://obsidian.md/download"
+
+- category: "日常软件"
+  name: "Snipaste"
+  desc: "截图 + 贴图神器，对照参考图做 UI 时离不开它。"
+  url: "https://www.snipaste.com/"
+  download_url: "https://www.snipaste.com/download.html"
+
+- category: "日常软件"
+  name: "微信读书"
+  desc: "通勤路上的输入来源，碎片时间也能读几页。"
+  url: "https://weread.qq.com/"
+
+- category: "开发工具"
+  name: "Git"
+  desc: "版本管理，写博客也该有 commit 记录。"
+  url: "https://git-scm.com/"
+  download_url: "https://git-scm.com/downloads"
+
+- category: "开发工具"
+  name: "VS Code"
+  desc: "写 TS、改 Hugo 模板、编辑 YAML，一个编辑器全包了。"
+  url: "https://code.visualstudio.com/"
+  download_url: "https://code.visualstudio.com/Download"
+
+- category: "开发工具"
+  name: "Figma"
+  desc: "画界面草图、对齐间距，免费版够用。"
+  url: "https://www.figma.com/"
+
+- category: "硬件装备"
+  name: "MacBook Air M2"
+  desc: "轻薄安静，咖啡馆办公的主力机。"
+  url: "https://www.apple.com/macbook-air/"
+
+- category: "硬件装备"
+  name: "HHKB Professional 2"
+  desc: "静电容手感一旦习惯就回不去了，码字与码代码同样舒服。"
+  url: "https://hhkb.com/"
+
+- category: "硬件装备"
+  name: "索尼 WH-1000XM5"
+  desc: "降噪一开，周围立刻安静下来。"
+  url: "https://www.sony.com/headphones"
