@@ -49,7 +49,7 @@ console.log(greet("朋友"));
 
 只填 `name` 和 `url` 也可以，其余字段全部可选：
 
-{{< resource name="QiHang 主题源码" platform="GitHub" url="https://github.com/yourname/hugo-theme-qihang" >}}
+{{< resource name="QiHang 主题源码" platform="GitHub" url="https://github.com/QiHang-Git/hugo-theme-qihang" >}}
 
 ## 目录与导航
 

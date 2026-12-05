@@ -61,29 +61,29 @@ enableRobotsTXT = true                    # 生成 robots.txt（默认允许全�
   copyright = ""  # 自定义版权信息（留空则自动生成 © 年份 名字）
   icp = ""                                # ICP 备案号，如 "皖ICP备XXXXXXXX号"；留空则不渲染
   showThemeCredit = true                  # 页脚 "Theme QiHang" 署名开关，默认 true
-  themeRepo = "https://github.com/yourname/hugo-theme-qihang"  # 页脚署名指向的仓库地址；留空则只显示纯文本 "Theme QiHang"
+  themeRepo = "https://github.com/QiHang-Git/hugo-theme-qihang"  # 页脚署名指向的仓库地址；留空则只显示纯文本 "Theme QiHang"
 
   # —— 社交媒体矩阵（name 为平台标识，url 为链接；可自由增删排序） ——
   # 内置图标：github / x / twitter / bilibili / xiaohongshu / jike / youtube / rss / email
   # 其他平台名称会自动回退为通用链接图标
   [[params.social]]
     name = "github"
-    url = "https://github.com/yourname"
+    url = "https://github.com/QiHang-Git"
   [[params.social]]
     name = "x"
-    url = "https://x.com/yourname"
+    url = "https://x.com/your-handle"
   [[params.social]]
     name = "bilibili"
     url = "https://space.bilibili.com/000000"
   [[params.social]]
     name = "xiaohongshu"
-    url = "https://www.xiaohongshu.com/user/profile/yourid"
+    url = "https://www.xiaohongshu.com/user/profile/your-id"
   [[params.social]]
     name = "jike"
-    url = "https://web.okjike.com/u/yourid"
+    url = "https://web.okjike.com/u/your-id"
   [[params.social]]
     name = "youtube"
-    url = "https://www.youtube.com/@yourname"
+    url = "https://www.youtube.com/@your-handle"
   [[params.social]]
     name = "email"
     url = "mailto:hi@example.com"

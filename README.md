@@ -5,6 +5,28 @@
 
 本文是**操作手册**：从装环境到发布上线，每一步都能直接照抄执行。想看设计取舍与技术细节，见文末「设计边界」。
 
+### English Quick Start
+
+> Minimal setup for overseas users; the full Chinese guide follows below.
+
+```bash
+# Hugo Extended ≥ 0.140.2 is required
+git clone https://github.com/QiHang-Git/hugo-theme-qihang.git
+cd hugo-theme-qihang/exampleSite
+hugo server --themesDir ../..
+# open http://localhost:1313
+```
+
+Key settings in `hugo.toml`:
+
+- `title` / `params.heroTitle` / `params.heroSubtitle` / `params.description` — identity and SEO
+- `params.avatar` / `params.ogImage` — avatar and default share image (1200×630)
+- `params.accentColor` / `params.defaultTheme` — the only two visual knobs
+- Change `languageCode` and `defaultContentLanguage` together to switch the UI language
+- Posts go in `content/posts/`; bookmarks / footprints / stack are YAML files in `data/`
+
+License: **Apache-2.0**.
+
 ![QiHang 首页](images/preview-home.png)
 
 ---
@@ -36,13 +58,14 @@ hugo version
 **方式 A：直接 clone（推荐，方便以后 `git pull` 更新）**
 
 ```bash
-git clone https://github.com/yourname/hugo-theme-qihang.git
+git clone https://github.com/QiHang-Git/hugo-theme-qihang.git
 cd hugo-theme-qihang/exampleSite
 hugo server --themesDir ../..
 # 打开 http://localhost:1313
 ```
 
-> `yourname` 是仓库占位符。换成真实用户名才能 clone 成功；换成自己的仓库后，先做第 8 步的「替换检查」。
+> 国内网络可用 Gitee 镜像：`git clone https://gitee.com/QiHang_Getee/hugo-theme-qihang.git`。
+> Fork 到自己的仓库后，把 remote 地址换成你自己的，并先做第 8 步的「替换检查」。
 
 **方式 B：下载 zip**（拿到 `hugo-theme-qihang.zip` 后解压到任意目录），后续命令同上。
 
@@ -50,7 +73,7 @@ hugo server --themesDir ../..
 
 ```bash
 cd 你的站点目录
-git submodule add https://github.com/yourname/hugo-theme-qihang.git themes/hugo-theme-qihang
+git submodule add https://github.com/QiHang-Git/hugo-theme-qihang.git themes/hugo-theme-qihang
 # 然后把 exampleSite 里的 hugo.toml / data / content / static 拷过来当起点
 ```
 
@@ -96,8 +119,8 @@ defaultContentLanguage = "zh-cn"   # 决定读取 i18n/zh-cn.toml 还是 i18n/en
   copyright       = ""          # 留空自动生成「© 年份 + heroTitle」
   icp             = ""          # 备案号，留空不渲染
   showThemeCredit = true        # 页脚是否显示 Theme QiHang
-  themeRepo       = "https://github.com/yourname/hugo-theme-qihang"  # 留空则署名变纯文本，不会产生死链
-  twitter         = "@yourname" # 可选：X/Twitter 账号，填了才输出 twitter:site 元标签
+  themeRepo       = "https://github.com/QiHang-Git/hugo-theme-qihang"  # 留空则署名变纯文本，不会产生死链
+  twitter         = "@your-handle" # 可选：X/Twitter 账号，填了才输出 twitter:site 元标签
 ```
 
 **字号、版心（740px）、间距、圆角固化在 CSS 里，不提供配置项** —— 这是刻意的，改配置不该把排版改坏。真要改，去 `assets/css/main.css` 顶部的 `:root` 变量。
@@ -312,11 +335,11 @@ HUGO_EXTENDED=true
 
 发布前逐条勾掉，顺序别乱。
 
-- [ ] **替换占位符**：`yourname` 出现在 `theme.toml`、`README.md`、`hugo.toml`（`themeRepo` 与社交链接）、示例文章里的主题源码卡片。Windows 一条命令全局替换：
+- [ ] **核对仓库与社交链接**：官方仓库地址已写入 `theme.toml`、`hugo.toml` 的 `themeRepo` 与示例文章源码卡片；如果你 Fork 后二次发布，把这些地址换成你自己的。`hugo.toml` 里 X / B 站 / 小红书 / 即刻 / YouTube / 邮箱仍是演示占位账号，换成你自己的，或把对应整段删掉。Fork 后批量替换用户名：
 
 ```powershell
 Get-ChildItem -Recurse -Include *.toml,*.md,*.html | ForEach-Object {
-  (Get-Content $_.FullName -Raw -Encoding utf8) -replace 'yourname','你的用户名' |
+  (Get-Content $_.FullName -Raw -Encoding utf8) -replace 'QiHang-Git','你的用户名' |
     Set-Content $_.FullName -Encoding utf8 -NoNewline
 }
 ```
