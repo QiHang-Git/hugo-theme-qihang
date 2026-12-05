@@ -150,6 +150,7 @@ hugo server --source "C:\path\to\hugo-theme-qihang\exampleSite" --themesDir "C:\
 | `Error: module "hugo-theme-qihang" not found` | `--themesDir` 指错层，或目录名与 `theme =` 不一致 | 确认 `--themesDir` 的下一级就是 `hugo-theme-qihang/` |
 | 页面能开但样式/图片全 404 | `baseURL` 少了子路径（GitHub Pages 项目站常见） | 见第 7 步 |
 | `command not found: hugo` | 没装或没进 PATH | 重装并确认 `hugo version` 可用 |
+| 双击 `public/index.html` 没样式 | 产物带 SRI，`file://` 下浏览器会拒绝加载带完整性校验的样式 | 用 `hugo server` 预览，别直接开本地 HTML |
 
 ---
 
@@ -260,7 +261,7 @@ hasCJKLanguage = false   # 英文站务必关闭，否则按字计阅读时长�
 
 复制 `i18n/en.toml` 为 `i18n/ja.toml`，把右侧引号里的英文换成日文，然后把 `languageCode` 设成 `ja`。
 
-**不用改任何模板** —— 所有 UI 文案都走 `{{ T "key" }}`，模板里没有硬编码中文。想查全部 key，打开 `i18n/zh-cn.toml`（28 个）。
+**不用改任何模板** —— 所有 UI 文案都走 `{{ T "key" }}`，模板里没有硬编码中文。想查全部 key，打开 `i18n/zh-cn.toml`（32 个）。
 
 ---
 
@@ -361,7 +362,7 @@ Get-ChildItem -Recurse -Include *.toml,*.md,*.html | ForEach-Object {
 ```text
 hugo-theme-qihang/
 ├── theme.toml                 # 主题元信息（name / min_version / tags）
-├── i18n/                      # 界面文案 zh-cn.toml / en.toml（28 个 key）
+├── i18n/                      # 界面文案 zh-cn.toml / en.toml（32 个 key，含日期格式）
 ├── assets/css/main.css        # 全部样式：变量、深浅色、四栏目、短代码
 ├── layouts/                   # 模板（首页 / 404 / 四栏目 / partials / 短代码）
 ├── images/                    # README 预览图

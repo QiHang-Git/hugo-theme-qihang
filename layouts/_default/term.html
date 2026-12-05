@@ -3,7 +3,9 @@
   <h1>#{{ .Title }}</h1>
   <p class="page-desc">{{ printf (T "termCount") (len .Pages) }} · <a href="{{ "posts/" | relURL }}">{{ T "backToPosts" }}</a></p>
 </header>
-{{ range .Pages.GroupByDate "2006" }}
+{{/* 标签下文章多时同样分页，否则单个标签会变成超长页面 */}}
+{{ $paginator := .Paginate .Pages }}
+{{ range $paginator.Pages.GroupByDate "2006" }}
 <section class="archive-year">
   <h2 class="year-title">{{ .Key }}</h2>
   <ul class="post-list">
@@ -16,4 +18,5 @@
   </ul>
 </section>
 {{ end }}
+{{ partial "pagination.html" . }}
 {{ end }}

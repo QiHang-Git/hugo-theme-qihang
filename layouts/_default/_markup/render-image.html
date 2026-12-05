@@ -1,0 +1,8 @@
+{{/*
+  文章内图片渲染钩子：
+  - 默认懒加载，避免长文一次拉全部大图
+  - 保留 title 与 alt；alt 缺失时退回标题文字（不伪造描述）
+  - 不使用 width/height 硬编码，避免裁剪比例异常，尺寸交给 CSS 约束
+*/}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText | default .Text }}"
+  {{- with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">

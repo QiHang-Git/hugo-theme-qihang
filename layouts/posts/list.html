@@ -5,13 +5,13 @@
   {{ .Content }}
 </header>
 
-{{/* 标签筛选：点击标签进入对应标签归档页 */}}
+{{/* 标签筛选：点击标签进入对应标签归档页（用 nav 承载 aria-label，div 上的 label 会被读屏忽略） */}}
 {{ with site.Taxonomies.tags }}
-<div class="tag-cloud" aria-label="{{ T "tagFilter" }}">
+<nav class="tag-cloud" aria-label="{{ T "tagFilter" }}">
   {{ range .ByCount }}
   <a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}<span class="tag-count">{{ .Count }}</span></a>
   {{ end }}
-</div>
+</nav>
 {{ end }}
 
 {{/* 分页 + 按年份分组归档：分组作用于当前分页结果，年份标题得以保留 */}}

@@ -84,3 +84,17 @@ other = "There is nothing at this address. It may have been moved or deleted."
 
 [backHome]
 other = "Back to home"
+
+# —— added in v0.1.1 ——
+[pageTitleFmt]
+other = "Page %d"
+
+[themeToLight]
+other = "Switch to light mode"
+
+[themeToDark]
+other = "Switch to dark mode"
+
+# Post date layout (Go time layout, picked by language in templates)
+[dateFormatLong]
+other = "Jan 2, 2006"

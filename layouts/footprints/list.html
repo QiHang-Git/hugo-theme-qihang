@@ -19,7 +19,7 @@
       <span class="timeline-dot" aria-hidden="true"></span>
       <div class="timeline-body">
         <div class="timeline-meta">
-          <time>{{ .date }}</time>
+          <time datetime="{{ .date }}">{{ .date }}</time>
           {{ with .place }}<span class="badge place">{{ . }}</span>{{ end }}
         </div>
         <h3 class="timeline-title">

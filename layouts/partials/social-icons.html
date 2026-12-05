@@ -14,13 +14,19 @@
   "email" `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>`
   "link" `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>`
 -}}
+{{- /* 展示名：hover 提示与读屏标签用可读名称，而不是配置里的小写标识 */ -}}
+{{- $labels := dict
+  "github" "GitHub" "x" "X" "twitter" "Twitter / X" "bilibili" "哔哩哔哩"
+  "xiaohongshu" "小红书" "jike" "即刻" "youtube" "YouTube" "rss" "RSS" "email" "Email"
+-}}
 <div class="social-icons">
   {{- range . }}
   {{- $name := lower .name }}
   {{- $svg := index $icons $name | default (index $icons "link") }}
+  {{- $label := index $labels $name | default .name }}
   {{- /* 链接归一化：http / mailto / 锚点原样，站内路径（如 /index.xml）去前导斜杠后 relURL */}}
   {{- $u := .url }}
   {{- if and (not (hasPrefix $u "http")) (not (hasPrefix $u "mailto:")) (not (hasPrefix $u "#")) }}{{ $u = $u | strings.TrimPrefix "/" | relURL }}{{ end }}
-  <a href="{{ $u }}" title="{{ .name }}" aria-label="{{ .name }}"{{ if not (hasPrefix $u "mailto:") }} target="_blank" rel="noopener"{{ end }}>{{ $svg | safeHTML }}</a>
+  <a href="{{ $u }}" title="{{ $label }}" aria-label="{{ $label }}"{{ if not (hasPrefix $u "mailto:") }} target="_blank" rel="noopener"{{ end }}>{{ $svg | safeHTML }}</a>
   {{- end }}
 </div>

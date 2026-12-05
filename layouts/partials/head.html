@@ -4,6 +4,17 @@
 {{- with .Description }}{{ $desc = . }}{{ end -}}
 {{- if and .IsPage (not .Description) }}{{ $desc = .Summary | plainify | truncate 160 }}{{ end -}}
 
+{{- /* 分页页：标题与 canonical 都要指向当前页，否则第 2 页及以后会被当成第 1 页的重复内容 */ -}}
+{{- $pageNum := 0 -}}
+{{- $canonical := .Permalink -}}
+{{- if or .IsHome (eq .Kind "section") (eq .Kind "taxonomy") (eq .Kind "term") -}}
+  {{- with .Paginator -}}
+    {{- $pageNum = .PageNumber -}}
+    {{- if gt .PageNumber 1 }}{{ $canonical = .URL | absURL }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt $pageNum 1 }}{{ $title = printf "%s · %s" $title (printf (T "pageTitleFmt") $pageNum) }}{{ end -}}
+
 {{- /* 分享图优先级：文章 cover → front matter images[0] → hugo.toml 的 params.ogImage */ -}}
 {{- $img := "" -}}
 {{- with .Params.cover }}{{ $img = . }}{{ else }}{{ with .Params.images }}{{ $img = index . 0 }}{{ end }}{{ end -}}
@@ -12,6 +23,13 @@
 {{- $ogType := "website" -}}
 {{- if and .IsPage (eq .Section "posts") }}{{ $ogType = "article" }}{{ end -}}
 
+{{- /* og:locale 规范格式是 language_TERRITORY，不能直接塞 zh-cn */ -}}
+{{- $ogLocale := site.Language.Lang -}}
+{{- if eq (lower site.Language.Lang) "zh-cn" }}{{ $ogLocale = "zh_CN" }}
+{{- else if eq (lower site.Language.Lang) "zh-tw" }}{{ $ogLocale = "zh_TW" }}
+{{- else if eq (lower site.Language.Lang) "en" }}{{ $ogLocale = "en_US" }}
+{{- else if eq (lower site.Language.Lang) "ja" }}{{ $ogLocale = "ja_JP" }}{{ end -}}
+
 {{- /* 分享图统一转成含 baseURL 子路径的绝对地址（relURL/absURL 遇前导斜杠会丢掉子路径） */ -}}
 {{- $imgURL := "" -}}
 {{- with $img -}}
@@ -19,11 +37,12 @@
 {{- end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.heroTitle | default site.Title }}">
-<meta name="theme-color" content="{{ site.Params.accentColor | default "#0066cc" }}">
-<link rel="canonical" href="{{ .Permalink }}">
+<meta name="theme-color" content="{{ site.Params.accentColor | default "#0066cc" }}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17181c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="{{ $canonical }}">
 {{ with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
 {{ end }}
@@ -45,7 +64,7 @@
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:type" content="{{ $ogType }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:locale" content="{{ site.Language.Lang }}">
+<meta property="og:locale" content="{{ $ogLocale }}">
 {{ with $imgURL }}<meta property="og:image" content="{{ . }}">
 {{ end }}
 {{ if eq $ogType "article" -}}
@@ -95,10 +114,11 @@
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
 <script>
-  /* 主题初始化：首帧渲染前确定浅色/深色，避免闪白 */
+  /* 主题初始化：首帧渲染前确定浅色/深色，避免闪白；localStorage 被禁用时静默退回 auto */
   (function () {
     var root = document.documentElement;
-    var mode = localStorage.getItem('qihang-theme') || root.dataset.theme || 'auto';
+    var mode = 'auto';
+    try { mode = localStorage.getItem('qihang-theme') || root.dataset.theme || 'auto'; } catch (e) { mode = 'auto'; }
     var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     root.dataset.theme = dark ? 'dark' : 'light';
     root.dataset.themeMode = mode;

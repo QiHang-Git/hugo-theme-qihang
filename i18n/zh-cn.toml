@@ -84,3 +84,17 @@ other = "这个地址没有对应的内容，可能已被移动或删除。"
 
 [backHome]
 other = "返回首页"
+
+# —— v0.1.1 新增 ——
+[pageTitleFmt]
+other = "第 %d 页"
+
+[themeToLight]
+other = "切换到浅色模式"
+
+[themeToDark]
+other = "切换到深色模式"
+
+# 文章页日期格式（Go 时间布局，由模板按语言取用）
+[dateFormatLong]
+other = "2006 年 01 月 02 日"

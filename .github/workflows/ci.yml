@@ -39,6 +39,10 @@ jobs:
           grep -Eq 'class="?archive-year' public/posts/index.html
           grep -q 'qihang-labels' public/posts/hello-qihang/index.html
           grep -q 'data-copy=' public/posts/hello-qihang/index.html
+          # v0.1.1：robots 带 sitemap、切换按钮有 aria 状态、标签云用 nav 承载
+          grep -q 'Sitemap: https://example.com/sitemap.xml' public/robots.txt
+          grep -q 'aria-pressed' public/index.html
+          grep -Eq 'nav class="?tag-cloud' public/posts/index.html
 
       - name: Build with sub-path baseURL (GitHub Pages project site)
         working-directory: exampleSite
@@ -67,3 +71,20 @@ jobs:
           # hello-qihang 是较早一篇（只有「更新一篇」），weekend-trip 是较新一篇（只有「更早一篇」）
           grep -q 'Newer post' /tmp/en/posts/hello-qihang/index.html
           grep -q 'Older post' /tmp/en/posts/weekend-trip/index.html
+          # 文章页日期随语言切换，不能出现中文年月日
+          grep -q '>Nov 20, 2026<' /tmp/en/posts/hello-qihang/index.html
+          if grep -q '年.*月.*日' /tmp/en/posts/hello-qihang/index.html; then
+            echo "英文站日期仍是中文格式"; exit 1;
+          fi
+
+      # 分页页的标题与 canonical 必须指向当前页，否则第 2 页会被当成第 1 页的重复内容
+      - name: Build with pagination (canonical check)
+        working-directory: exampleSite
+        run: |
+          set -e
+          printf '[pagination]\n  pagerSize = 1\n' > /tmp/page.toml
+          hugo --quiet --themesDir ../.. --config "hugo.toml,/tmp/page.toml" \
+            --baseURL "https://example.org/demo/" --destination /tmp/page
+          grep -q 'rel="canonical" href="https://example.org/demo/posts/page/2/"' /tmp/page/posts/page/2/index.html
+          grep -q '第 2 页' /tmp/page/posts/page/2/index.html
+          grep -q 'Sitemap: https://example.org/demo/sitemap.xml' /tmp/page/robots.txt

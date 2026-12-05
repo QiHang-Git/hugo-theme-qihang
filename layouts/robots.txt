@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+{{- /* Hugo 内置的 robots.txt 只输出 User-agent: *，不会带 Sitemap 行；这里补上，方便爬虫发现站点地图 */}}
+Sitemap: {{ "sitemap.xml" | absURL }}

@@ -12,22 +12,36 @@
   {{ partial "footer.html" . }}
   {{ partial "extend_footer.html" . }}
   <script>
-    /* 浅色 / 深色切换；未手动切换过时自动跟随系统 */
+    /* 浅色 / 深色切换：状态由 head 的首帧脚本初始化，这里只负责交互与无障碍状态同步 */
     (function () {
       var root = document.documentElement;
       var btn = document.getElementById('theme-toggle');
       var mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function currentMode() { return root.dataset.themeMode || 'auto'; }
+
       function apply(mode) {
         var dark = mode === 'dark' || (mode === 'auto' && mq.matches);
         root.dataset.theme = dark ? 'dark' : 'light';
         root.dataset.themeMode = mode;
+        if (btn) {
+          /* aria-pressed 表达「深色是否开启」；翻页文案告诉读屏用户点下去会变成什么 */
+          var goingToLight = root.dataset.theme === 'dark';
+          btn.setAttribute('aria-pressed', root.dataset.theme === 'dark' ? 'true' : 'false');
+          var label = goingToLight ? btn.dataset.labelLight : btn.dataset.labelDark;
+          if (label) { btn.setAttribute('aria-label', label); btn.title = label; }
+        }
       }
-      mq.addEventListener('change', function () {
-        if ((localStorage.getItem('qihang-theme') || 'auto') === 'auto') apply('auto');
-      });
+
+      apply(currentMode());
+
+      var onChange = function () { if (currentMode() === 'auto') apply('auto'); };
+      if (mq.addEventListener) { mq.addEventListener('change', onChange); }
+      else if (mq.addListener) { mq.addListener(onChange); }
+
       if (btn) btn.addEventListener('click', function () {
         var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('qihang-theme', next);
+        try { localStorage.setItem('qihang-theme', next); } catch (e) { /* 存储被禁用时仅本次会话生效 */ }
         apply(next);
       });
     })();

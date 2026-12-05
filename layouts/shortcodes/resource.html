@@ -8,6 +8,16 @@
 {{- $size := .Get "size" -}}
 {{- $platform := .Get "platform" -}}
 {{- $url := .Get "url" -}}
+{{- /* 链接只允许 http(s) / mailto / 站内相对路径，挡掉 javascript: 与 data: */ -}}
+{{- $safeURL := "" -}}
+{{- with $url -}}
+  {{- $u := . -}}
+  {{- if or (hasPrefix $u "https://") (hasPrefix $u "http://") (hasPrefix $u "mailto:") -}}
+    {{- $safeURL = $u -}}
+  {{- else if and (not (hasPrefix $u "javascript:")) (not (hasPrefix $u "data:")) -}}
+    {{- $safeURL = $u | strings.TrimPrefix "/" | relURL -}}
+  {{- end -}}
+{{- end -}}
 <div class="resource-card">
   <div class="resource-icon" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 20.6 7.2v9.6L12 21.3 3.4 16.8V7.2z"/><path d="M3.4 7.2 12 11.7 20.6 7.2M12 11.7v9.6"/></svg>
@@ -22,7 +32,7 @@
     </div>
     {{ end }}
   </div>
-  {{ with $url }}
+  {{ with $safeURL }}
   <a class="btn-download" href="{{ . }}" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M6.5 10.5 12 16l5.5-5.5M4 19.5h16"/></svg>
     {{ T "get" }}

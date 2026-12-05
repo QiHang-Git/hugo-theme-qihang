@@ -22,21 +22,49 @@
      data-copy="{{ T "copyCode" }}"
      data-copied="{{ T "copied" }}"></div>
 <script>
-  /* 代码块一键复制：纯原生 JS，无代码块时自动跳过 */
+  /* 代码块一键复制：纯原生 JS，无代码块时自动跳过；
+     http 部署或 Clipboard API 被拒时退回 execCommand，避免按钮点了没反应 */
   (function () {
     var labels = document.getElementById('qihang-labels');
     if (!labels) return;
     var tCopy = labels.dataset.copy, tDone = labels.dataset.copied;
+
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
     document.querySelectorAll('.post-content .highlight, .post-content > pre').forEach(function (box) {
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'copy-btn'; btn.textContent = tCopy;
+      btn.setAttribute('aria-live', 'polite');
+
+      function done() {
+        btn.textContent = tDone; btn.classList.add('is-done');
+        setTimeout(function () { btn.textContent = tCopy; btn.classList.remove('is-done'); }, 1600);
+      }
+
       btn.addEventListener('click', function () {
         var code = box.querySelector('code') || box.querySelector('pre') || box;
-        navigator.clipboard.writeText(code.innerText).then(function () {
-          btn.textContent = tDone; btn.classList.add('is-done');
-          setTimeout(function () { btn.textContent = tCopy; btn.classList.remove('is-done'); }, 1600);
-        });
+        var text = code.innerText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            if (legacyCopy(text)) done();
+          });
+        } else if (legacyCopy(text)) {
+          done();
+        }
       });
+
       box.appendChild(btn);
     });
   })();
