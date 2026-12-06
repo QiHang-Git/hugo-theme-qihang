@@ -406,6 +406,6 @@ hugo-theme-qihang/
 
 ## License
 
-[Apache-2.0](LICENSE) © 2026 QiHang Contributors。欢迎 Fork、二次开发与 PR；按协议要求保留版权与许可声明即可，页脚署名不是义务，但留着会让作者很开心。
+[Apache-2.0](LICENSE) © 2026 周起航。欢迎 Fork、二次开发与 PR；按协议要求保留版权与许可声明即可，页脚署名不是义务，但留着会让作者很开心。
 
 贡献方式见 [CONTRIBUTING.md](CONTRIBUTING.md)；版本记录见 [CHANGELOG.md](CHANGELOG.md)。
