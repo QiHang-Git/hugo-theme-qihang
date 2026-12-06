@@ -2,6 +2,17 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。格式参考 Keep a Changelog。
 
+## [v0.2.2] - 2026-12-06
+
+### 新增
+
+- **内置社交平台图标扩充**：在原有 GitHub / X / Twitter / 哔哩哔哩 / 小红书 / 即刻 / YouTube / RSS / Email 基础上，补齐国内与国外共 11 个常用平台的内联 SVG —— 国内：抖音 `douyin`、快手 `kuaishou`、微信 `wechat`、微博 `weibo`；国外：Instagram `instagram`、TikTok `tiktok`、Facebook `facebook`、LinkedIn `linkedin`、Telegram `telegram`、Discord `discord`、Reddit `reddit`。图标仍为纯内联 SVG、零外部依赖；未收录的平台继续回退通用链接图标。
+- 抖音在主流品牌图标库中无官方路径，暂以音符轮廓图标兜底；其余品牌图标取标准品牌字形。
+
+### 文档
+
+- README、示例站与个人站配置注释同步更新内置图标清单。
+
 ## [v0.2.1] - 2026-12-06
 
 ### 修复

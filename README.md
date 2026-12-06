@@ -133,8 +133,9 @@ defaultContentLanguage = "zh-cn"   # 决定读取 i18n/zh-cn.toml 还是 i18n/en
 
 ```toml
 [[params.social]]
-  name = "github"          # 内置图标：github / x / twitter / bilibili /
-  url  = "https://github.com/你的名字"   # xiaohongshu / jike / youtube / rss / email
+  name = "github"          # 内置图标：github / x / twitter / bilibili / xiaohongshu / jike /
+  url  = "https://github.com/你的名字"   # youtube / rss / email / instagram / tiktok / facebook /
+                            # linkedin / telegram / discord / reddit / douyin / kuaishou / wechat / weibo
 ```
 
 删掉不需要的整段即可；没收录的平台名会自动回退成通用链接图标。
