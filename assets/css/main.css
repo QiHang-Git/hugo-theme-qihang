@@ -355,12 +355,19 @@ a.card:hover .card-arrow, .card-name.link:hover .card-arrow { color: var(--accen
 .btn-download svg { width: 14px; height: 14px; }
 
 /* ---------- 足迹时间轴 ---------- */
+.timeline-wrap { position: relative; margin-left: 6px; }
+.timeline-wrap::before {
+  content: ""; position: absolute; left: -1px; top: 8px; bottom: 8px;
+  width: 2px; background: var(--border);
+}
 .timeline-year { margin-bottom: 36px; }
-.timeline { list-style: none; margin: 0; padding: 0 0 0 6px; }
-.timeline-item { position: relative; padding: 0 0 26px 26px; border-left: 2px solid var(--border); }
+.timeline-year:last-child { margin-bottom: 0; }
+.timeline-year .year-title { padding-left: 26px; margin-bottom: 14px; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline-item { position: relative; padding: 0 0 26px 26px; }
 .timeline-item:last-child { padding-bottom: 6px; }
 .timeline-dot {
-  position: absolute; left: -7px; top: 7px;
+  position: absolute; left: -6px; top: 7px;
   width: 12px; height: 12px; border-radius: 50%;
   background: var(--bg); border: 3px solid var(--accent);
 }

@@ -5,10 +5,12 @@
   {{ .Content }}
 </header>
 
-{{/* 按年份分组的纵向时间轴，数据来自 data/footprints.yaml（新年份在上） */}}
+{{/* 按年份分组的纵向时间轴，数据来自 data/footprints.yaml（新年份在上）；主线画在最外层容器上，跨年份连续不断 */}}
 {{ $items := site.Data.footprints | default (slice) }}
+{{ if $items }}
 {{ $years := slice }}
 {{ range $items }}{{ $years = $years | append .year }}{{ end }}
+<div class="timeline-wrap">
 {{ range collections.Reverse (sort (uniq $years)) }}
 {{ $year := . }}
 <section class="timeline-year">
@@ -38,5 +40,7 @@
     {{ end }}
   </ol>
 </section>
+{{ end }}
+</div>
 {{ end }}
 {{ end }}
