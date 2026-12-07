@@ -63,6 +63,10 @@ html {
   /* 吸顶导航 58px：锚点滚动时给它留出位置，否则标题会被压在导航下面 */
   scroll-padding-top: 72px;
   color-scheme: light;
+  /* 始终预留纵向滚动条槽：短页不出现滚动条、长页出现时，居中版心不会左右跳动。
+     overflow-y: scroll 是不支持 scrollbar-gutter 的旧浏览器兜底；stable 只预留槽位、不强制画空轨道 */
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
 }
 html[data-theme="dark"] { color-scheme: dark; }
 
